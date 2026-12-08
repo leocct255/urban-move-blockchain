@@ -16,6 +16,11 @@ contract UrbanMove {
     }
 
     RideStatus public status;
+    
+    event RideBooked(address indexed passenger, uint256 fare);
+    event RideAccepted(address indexed driver);
+    event RideCompleted(address indexed driver);
+    event PaymentReleased(address indexed driver, uint256 amount);
 
   constructor(address _driver) {
     require(_driver != address(0), "Invalid driver address");
@@ -32,6 +37,7 @@ contract UrbanMove {
     passenger = msg.sender;
     fare = msg.value;
     status = RideStatus.Booked;
+    emit RideBooked(passenger, fare);
 }
 
     function acceptRide() public {
@@ -39,6 +45,7 @@ contract UrbanMove {
     require(status == RideStatus.Booked, "Ride not booked");
 
     status = RideStatus.Accepted;
+    emit RideAccepted(driver);
 }
 
     function completeRide() public {
@@ -46,6 +53,8 @@ contract UrbanMove {
     require(status == RideStatus.Accepted, "Ride not accepted");
 
     status = RideStatus.Completed;
+
+    emit RideCompleted(driver);
 }
 
     function confirmRide() public {
@@ -56,6 +65,8 @@ contract UrbanMove {
 
     (bool success, ) = payable(driver).call{value: fare}("");
     require(success, "Payment failed");
+
+    emit PaymentReleased(driver, fare);
 }
 
     function getRide() public view returns (
