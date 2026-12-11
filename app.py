@@ -19,7 +19,7 @@ driver = accounts[1]
 print("Passenger:", passenger)
 print("Driver:", driver)
 
-CONTRACT_ADDRESS = 0x41ffF5E788316D0698D01142E7b83B517afAE880
+CONTRACT_ADDRESS = " "
 
 with open("contracts/UrbanMoveABI.json", "r") as file:
     abi = json.load(file)
@@ -98,3 +98,40 @@ def get_ride():
     print("Driver:", ride[1])
     print("Fare:", w3.from_wei(ride[2], "ether"), "ETH")
     print("Status:", statuses[ride[3]])
+
+def menu():
+
+       while True:
+        print("\n===== UrbanMove Taxi Services =====")
+        print("1. Book a ride")
+        print("2. Accept a ride")
+        print("3. Complete a ride")
+        print("4. Confirm ride and release payment")
+        print("5. View ride information")
+        print("6. Exit")
+
+        choice = input("Select an option: ")
+
+        try:
+            if choice == "1":
+                book_ride()
+            elif choice == "2":
+                accept_ride()
+            elif choice == "3":
+                complete_ride()
+            elif choice == "4":
+                confirm_ride()
+            elif choice == "5":
+                get_ride()
+            elif choice == "6":
+                print("Exiting UrbanMove...")
+                break
+            else:
+                print("Invalid option. Try again.")
+
+        except Exception as e:
+            print("Operation failed:", e)
+
+
+if __name__ == "__main__":
+    menu()
