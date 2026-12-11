@@ -19,7 +19,7 @@ driver = accounts[1]
 print("Passenger:", passenger)
 print("Driver:", driver)
 
-CONTRACT_ADDRESS = " "
+CONTRACT_ADDRESS = "0x86AE675652eff1bB3A866B858b2eac944c2Ce6C8"
 
 with open("contracts/UrbanMoveABI.json", "r") as file:
     abi = json.load(file)
@@ -130,7 +130,12 @@ def menu():
                 print("Invalid option. Try again.")
 
         except Exception as e:
-            print("Operation failed:", e)
+            message = str(e.args[0] if e.args else str(e))
+            
+            if "revert" in message:
+                message = message.split("revert")[-1]
+                
+            print("Operation failed:", message)
 
 
 if __name__ == "__main__":
